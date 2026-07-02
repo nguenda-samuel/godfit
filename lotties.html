@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercices Animés - FitLife</title>
+
+<!-- Lottie -->
+<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+
+<style>
+body{
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-image: url(programe.png);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+  
+  
+    margin:0;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+p.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.lottie-box{
+    width:200px;
+    height:200px;
+    margin:auto;
+}
+
+.card h3{
+    margin-top:15px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+</style>
+</head>
+<body>
+      
+<h1>🏋️ Exercices Animés FitLife</h1>
+<p class="subtitle">Suivez les mouvements correctement grâce aux animations</p>
+
+<div class="grid">
+
+    <!-- POMPES -->
+    <div class="card">
+        <div class="lottie-box" id="pompes"></div>
+        <h3>Pompes</h3>
+        <p>Renforce la poitrine, les bras et les épaules</p>
+    </div>
+
+    <!-- SQUATS -->
+    <div class="card">
+        <div class="lottie-box" id="squats"></div>
+        <h3>Squats</h3>
+        <p>Travail des cuisses et fessiers</p>
+    </div>
+
+    <!-- YOGA -->
+    <div class="card">
+        <div class="lottie-box" id="yoga"></div>
+        <h3>Yoga</h3>
+        <p>Souplesse, respiration et relaxation</p>
+    </div>
+
+    <!-- GAINAGE -->
+    <div class="card">
+        <div class="lottie-box" id="gainage"></div>
+        <h3>Gainage</h3>
+        <p>Renforce les abdominaux et le dos</p>
+    </div>
+
+    <!-- JUMPING JACKS -->
+    <div class="card">
+        <div class="lottie-box" id="jumping"></div>
+        <h3>Jumping Jacks</h3>
+        <p>Cardio et échauffement complet</p>
+    </div>
+
+    <!-- CORDE À SAUTER -->
+    <div class="card">
+        <div class="lottie-box" id="corde"></div>
+        <h3>Corde à sauter</h3>
+        <p>Brûle les calories rapidement</p>
+    </div>
+
+</div>
+
+<script>
+// ⚠️ REMPLACE les chemins par TES fichiers .json
+
+lottie.loadAnimation({
+    container: document.getElementById('pompes'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'balance.json'
+});
+
+lottie.loadAnimation({
+    container: document.getElementById('squats'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'lotties/squats.json'
+});
+
+lottie.loadAnimation({
+    container: document.getElementById('yoga'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'lotties/yoga.json'
+});
+
+lottie.loadAnimation({
+    container: document.getElementById('gainage'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'lotties/gainage.json'
+});
+
+lottie.loadAnimation({
+    container: document.getElementById('jumping'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'lotties/jumping-jacks.json'
+});
+
+lottie.loadAnimation({
+    container: document.getElementById('corde'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'lotties/corde.json'
+});
+</script>
+
+</body>
+</html>

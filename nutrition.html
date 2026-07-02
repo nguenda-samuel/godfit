@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition - FitLife</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles spécifiques à la page Nutrition */
+        body {
+            background-image: url('fast-food.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 76px;
+            color: #333;
+            background-color: #F8F9FA;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        main {
+            flex: 1;
+        }
+        
+        .navbar {
+            background-color: #264653 !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .page-banner {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 40vh;
+            padding-top: 100px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .btn-fitness {
+            background-color: #E76F51;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .btn-fitness:hover {
+            background-color: #d65c3e;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(231, 111, 81, 0.3);
+            color: white;
+        }
+        
+        footer {
+            background-color: #264653;
+            color: white;
+            margin-top: auto;
+            padding: 40px 0 20px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Navigation identique à l'index -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-dumbbell me-2"></i>Fit<span style="color: #E76F51">Life</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="nutrition.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programme.html">Programme</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tutoriels.html">Tutoriels</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lotties.html">lotties</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bannière Nutrition -->
+    <header class="page-banner">
+        <div class="container text-white">
+            <h1 class="display-4 fw-bold mb-4">Nutrition & Alimentation</h1>
+            <p class="lead fs-3">Comment manger sainement pour optimiser vos résultats</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Conseils nutritionnels -->
+        <section class="row mb-5">
+            <div class="col-lg-10 mx-auto">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <h2 class="mb-4">Les bases d'une alimentation équilibrée</h2>
+                        <p class="mb-4">Une bonne nutrition représente 70% de vos résultats en fitness. Voici nos conseils essentiels :</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h4 class="text-success"><i class="fas fa-check-circle me-2"></i> À FAIRE</h4>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Manger des protéines à chaque repas</li>
+                                    <li class="list-group-item">Privilégier les glucides complexes</li>
+                                    <li class="list-group-item">Consommer des légumes en abondance</li>
+                                    <li class="list-group-item">Boire au moins 2L d'eau par jour</li>
+                                    <li class="list-group-item">Prendre un petit-déjeuner consistant</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <h4 class="text-danger"><i class="fas fa-times-circle me-2"></i> À ÉVITER</h4>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Sauter des repas</li>
+                                    <li class="list-group-item">Boire des sodas sucrés</li>
+                                    <li class="list-group-item">Consommer des aliments ultra-transformés</li>
+                                    <li class="list-group-item">Manger tard le soir</li>
+                                    <li class="list-group-item">Éliminer complètement les graisses</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Repas types -->
+        <section class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center mb-5">Exemples de repas équilibrés</h2>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h4 class="card-title text-success">Petit-déjeuner</h4>
+                        <p class="card-text">Omelette aux légumes + avocat + pain complet</p>
+                        <p class="text-muted"><small>~ 450 calories</small></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h4 class="card-title text-primary">Déjeuner</h4>
+                        <p class="card-text">Poulet grillé + quinoa + brocolis vapeur</p>
+                        <p class="text-muted"><small>~ 550 calories</small></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h4 class="card-title text-warning">Dîner</h4>
+                        <p class="card-text">Saumon + patate douce + salade verte</p>
+                        <p class="text-muted"><small>~ 500 calories</small></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lien vers la galerie -->
+        <section class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-images me-2"></i>Besoin d'inspiration visuelle ?</h5>
+                    <p class="mb-0">Consultez notre <a href="galerie.html" class="fw-bold">galerie de plats</a> pour des idées de recettes saines et savoureuses.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; <span id="currentYear"></span> FitLife. Tous droits réservés.</p>
+            <p><a href="contact.html" class="text-warning me-3">Contact</a> | <a href="#" class="text-warning me-3">Mentions Légales</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+
+</html>

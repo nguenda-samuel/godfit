@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Votre Coach Fitness Complet</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style CSS personnalisé (intégré) -->
+    <style>
+        /* ===== STYLE GÉNÉRAL ===== */
+        :root {
+            --primary-color: #2A9D8F;
+            --secondary-color: #E76F51;
+            --dark-color: #264653;
+            --light-color: #F8F9FA;
+        }
+
+        body {
+            background-image: url("bienvenue.png");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 76px;
+            color: #333;
+            background-color: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background-color: var(--dark-color) !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ===== BANNIÈRES ===== */
+        .page-banner {
+            background-size: cover;
+            background-position: center;
+            min-height: 50vh;
+            padding-top: 100px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .page-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+            z-index: 1;
+        }
+
+        .page-banner > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-banner {
+            background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+        }
+
+        /* ===== CARTES ===== */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* ===== BOUTONS ===== */
+        .btn-fitness {
+            background-color: var(--secondary-color);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-fitness:hover {
+            background-color: #d65c3e;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(231, 111, 81, 0.3);
+            color: white;
+        }
+
+        /* ===== COMPTEUR DE RÉPÉTITIONS ===== */
+        #compteur-container {
+            background: linear-gradient(135deg, var(--primary-color), #1d7873);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+        }
+
+        #compteur {
+            font-size: 8rem;
+            font-weight: 800;
+            text-shadow: 3px 3px 5px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+
+        /* ===== PLANNING ===== */
+        .jour-planning {
+            border-left: 5px solid var(--primary-color);
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .jour-planning:hover {
+            border-left-width: 10px;
+            background-color: #f8f9fa;
+        }
+
+        .badge-difficulte {
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .debutant {
+            background-color: #a7e6c3;
+            color: #1a5336;
+        }
+
+        .intermediaire {
+            background-color: #ffd8a6;
+            color: #8a5a00;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            margin-top: auto;
+            padding: 40px 0 20px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            #compteur {
+                font-size: 5rem;
+            }
+            
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-dumbbell me-2"></i>Fit<span style="color: #E76F51">Life</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nutrition.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programme.html">Programme</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tutoriels.html">Tutoriels</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+					 <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                      <li class="nav-item"><a class="nav-link" href="lotties.html">lotties</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bannière principale -->
+    <header class="page-banner hero-banner">
+        <div class="container text-center text-white">
+            <h1 class="display-3 fw-bold mb-4">Transformez Votre Vie</h1>
+            <p class="lead fs-3 mb-5">Programmes sur mesure, nutrition intelligente, résultats garantis</p>
+            <a href="programme.html" class="btn btn-fitness btn-lg">COMMENCER MAINTENANT <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introduction -->
+        <section class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Votre coach fitness complet</h2>
+                <p class="fs-5 text-muted">FitLife combine entraînement efficace, nutrition équilibrée et suivi personnalisé pour vous aider à atteindre vos objectifs.</p>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="mb-4"><i class="fas fa-apple-alt fa-4x" style="color: #2A9D8F;"></i></div>
+                        <h4 class="card-title mb-3">Nutrition Sur Mesure</h4>
+                        <p class="card-text">Des plans alimentaires adaptés à vos besoins et objectifs.</p>
+                        <a href="nutrition.html" class="btn btn-fitness mt-3">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="mb-4"><i class="fas fa-dumbbell fa-4x" style="color: #E76F51;"></i></div>
+                        <h4 class="card-title mb-3">Programmes Variés</h4>
+                        <p class="card-text">Plus de 50 programmes d'entraînement pour tous les niveaux.</p>
+                        <a href="programme.html" class="btn btn-fitness mt-3">Explorer</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center h-100">
+                    <div class="card-body p-4">
+                        <div class="mb-4"><i class="fas fa-chart-line fa-4x" style="color: #264653;"></i></div>
+                        <h4 class="card-title mb-3">Suivi Intelligent</h4>
+                        <p class="card-text">Compteur de répétitions et outils pour mesurer vos progrès.</p>
+                        <button class="btn btn-fitness mt-3" onclick="document.getElementById('compteur-section').scrollIntoView({behavior: 'smooth'})">Essayer</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compteur de répétitions -->
+        <section id="compteur-section" class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div id="compteur-container" class="text-center rounded shadow">
+                    <h2 class="mb-4"><i class="fas fa-redo me-2"></i> Compteur de Répétitions</h2>
+                    <p class="mb-5">Utilisez ce compteur pendant vos exercices.</p>
+                    <div id="compteur" class="mb-4">0</div>
+                    <div class="btn-group btn-group-lg mb-4" role="group">
+                        <button class="btn btn-light me-3" onclick="incrementerCompteur()"><i class="fas fa-plus me-2"></i>Ajouter</button>
+                        <button class="btn btn-outline-light me-3" onclick="decrementerCompteur()"><i class="fas fa-minus me-2"></i>Retirer</button>
+                        <button class="btn btn-outline-light" onclick="resetCompteur()"><i class="fas fa-redo me-2"></i>Réinitialiser</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Planning hebdomadaire -->
+        <section class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center mb-5">Planning Hebdomadaire Recommandé</h2>
+                <div class="row">
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="jour-planning">
+                            <h5>Lundi <span class="badge badge-difficulte debutant float-end">Débutant</span></h5>
+                            <p><strong>Entraînement:</strong> Cardio léger (30 min)<br><strong>Nutrition:</strong> Repas riche en protéines</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="jour-planning">
+                            <h5>Mardi <span class="badge badge-difficulte intermediaire float-end">Intermédiaire</span></h5>
+                            <p><strong>Entraînement:</strong> Haut du corps (45 min)<br><strong>Nutrition:</strong> Équilibre glucides/protéines</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="jour-planning">
+                            <h5>Mercredi <span class="badge badge-difficulte debutant float-end">Débutant</span></h5>
+                            <p><strong>Entraînement:</strong> Yoga/stretching (40 min)<br><strong>Nutrition:</strong> Légumes et protéines maigres</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="programme.html" class="btn btn-fitness">Voir le planning complet <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; <span id="currentYear"></span> FitLife. Tous droits réservés.</p>
+            <p><a href="contact.html" class="text-warning me-3">Contact</a> | <a href="#" class="text-warning me-3">Mentions Légales</a></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Compteur de répétitions
+        let compteurValeur = 0;
+        
+        function incrementerCompteur() {
+            compteurValeur++;
+            document.getElementById('compteur').textContent = compteurValeur;
+        }
+        
+        function decrementerCompteur() {
+            if (compteurValeur > 0) {
+                compteurValeur--;
+                document.getElementById('compteur').textContent = compteurValeur;
+            }
+        }
+        
+        function resetCompteur() {
+            if (confirm("Remettre le compteur à zéro ?")) {
+                compteurValeur = 0;
+                document.getElementById('compteur').textContent = compteurValeur;
+            }
+        }
+        
+        // Année actuelle dans le footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Programmes de Fitness</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --dark: #111;
+      --light: #f5f5f5;
+      --gray: #777;
+    }
+
+    body {
+       background-image: url("programe.png");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 40px;
+    }
+
+    /* FILTERS */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .filters button {
+      padding: 10px 20px;
+      border: none;
+      background: white;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .filters button.active,
+    .filters button:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* PROGRAM CARDS */
+    .programs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .beginner { background: #28a745; }
+    .intermediate { background: #ffc107; color: #111; }
+    .advanced { background: #dc3545; }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .details {
+      margin: 15px 0;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .details span {
+      display: block;
+    }
+
+    .card button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      opacity: 0.9;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 600px) {
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+	
+
+
+  <section class="container">
+    <h1>Nos Programmes de Fitness</h1>
+    <p class="subtitle">
+      Des programmes conçus par des coachs professionnels selon ton objectif et ton niveau
+    </p>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <button class="active" onclick="filterPrograms('all')">Tous</button>
+      <button onclick="filterPrograms('perte')">Perte de poids</button>
+      <button onclick="filterPrograms('masse')">Prise de masse</button>
+      <button onclick="filterPrograms('endurance')">Endurance</button>
+      
+  </div>
+
+    <!-- PROGRAMS -->
+    <div class="programs">
+
+      <div class="card" data-category="perte">
+        <span class="badge beginner">Débutant</span>
+        <h3>Brûle Graisse Express</h3>
+        <p class="details">
+          <span>⏱ Durée : 4 semaines</span>
+          <span>📅 Fréquence : 4 séances / semaine</span>
+          <span>🔥 Calories estimées : 350 / séance</span>
+          <span>🎯 Objectif : Perte de poids</span>
+        </p>
+        <button>S'inscrire au programme</button>
+      </div>
+
+      <div class="card" data-category="masse">
+        <span class="badge intermediate">Intermédiaire</span>
+        <h3>Hypertrophie Musculaire</h3>
+        <p class="details">
+          <span>⏱ Durée : 8 semaines</span>
+          <span>📅 Fréquence : 5 séances / semaine</span>
+          <span>🔥 Calories estimées : 450 / séance</span>
+          <span>🎯 Objectif : Prise de masse</span>
+        </p>
+        <button>S'inscrire au programme</button>
+      </div>
+
+      <div class="card" data-category="endurance">
+        <span class="badge beginner">Débutant</span>
+        <h3>Cardio & Endurance</h3>
+        <p class="details">
+          <span>⏱ Durée : 6 semaines</span>
+          <span>📅 Fréquence : 3 séances / semaine</span>
+          <span>🔥 Calories estimées : 300 / séance</span>
+          <span>🎯 Objectif : Endurance</span>
+        </p>
+        <button>S'inscrire au programme</button>
+      </div>
+
+      <div class="card" data-category="masse">
+        <span class="badge advanced">Avancé</span>
+        <h3>Force & Performance</h3>
+        <p class="details">
+          <span>⏱ Durée : 12 semaines</span>
+          <span>📅 Fréquence : 6 séances / semaine</span>
+          <span>🔥 Calories estimées : 600 / séance</span>
+          <span>🎯 Objectif : Force maximale</span>
+        </p>
+        <button>S'inscrire au programme</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('.filters button');
+    const cards = document.querySelectorAll('.card');
+
+    function filterPrograms(category) {
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+
+
+</html>
